@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balkanska Pjesmarica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0e8;
+            color: #333;
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #8b2635;
+            font-size: 32px;
+        }
+
+        input {
+            width: 90%;
+            padding: 14px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 14px 25px;
+            margin-top: 15px;
+            background: #8b2635;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .opis {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎵 Balkanska Pjesmarica</h1>
+
+    <p>Pronađi svoju omiljenu pjesmu!</p>
+
+    <input
+        type="text"
+        id="pretraga"
+        placeholder="Upiši naziv pjesme ili izvođača"
+    >
+
+    <br>
+
+    <button onclick="traziPjesmu()">Pretraži pjesmu</button>
+
+    <div class="opis">
+        <p>Dobrodošli u Balkansku Pjesmaricu!</p>
+        <p>Hrvatske, srpske, bosanske i strane pjesme.</p>
+    </div>
+
+    <script>
+        function traziPjesmu() {
+            const pjesma = document.getElementById("pretraga").value;
+
+            if (pjesma.trim() === "") {
+                alert("Upiši naziv pjesme ili izvođača!");
+                return;
+            }
+
+            const url = "https://www.google.com/search?q=" +
+                encodeURIComponent(pjesma + " tekst pjesme");
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>
