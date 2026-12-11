@@ -2,84 +2,35 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balkanska Pjesmarica</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f0e8;
-            color: #333;
-            text-align: center;
-            padding: 25px;
-        }
-
-        h1 {
-            color: #8b2635;
-            font-size: 32px;
-        }
-
-        input {
-            width: 90%;
-            padding: 14px;
-            font-size: 18px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-        }
-
-        button {
-            padding: 14px 25px;
-            margin-top: 15px;
-            background: #8b2635;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 17px;
-        }
-
-        .opis {
-            margin-top: 30px;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pjesmarica - Cmane</title>
+<style>
+body{font-family:Arial,sans-serif;background:#142235;color:white;text-align:center;padding:25px;margin:0}
+h1{color:#ffd166;margin-top:35px}
+input{display:block;box-sizing:border-box;width:100%;max-width:400px;margin:15px auto;padding:15px;border:0;border-radius:10px;font-size:18px}
+button{background:#ffd166;color:#142235;border:0;border-radius:10px;padding:15px 30px;font-size:18px;font-weight:bold;cursor:pointer}
+p{color:#ddd}
+</style>
 </head>
 <body>
-
-    <h1>🎵 Balkanska Pjesmarica</h1>
-
-    <p>Pronađi svoju omiljenu pjesmu!</p>
-
-    <input
-        type="text"
-        id="pretraga"
-        placeholder="Upiši naziv pjesme ili izvođača"
-    >
-
-    <br>
-
-    <button onclick="traziPjesmu()">Pretraži pjesmu</button>
-
-    <div class="opis">
-        <p>Dobrodošli u Balkansku Pjesmaricu!</p>
-        <p>Hrvatske, srpske, bosanske i strane pjesme.</p>
-    </div>
-
-    <script>
-        function traziPjesmu() {
-            const pjesma = document.getElementById("pretraga").value;
-
-            if (pjesma.trim() === "") {
-                alert("Upiši naziv pjesme ili izvođača!");
-                return;
-            }
-
-            const url = "https://www.google.com/search?q=" +
-                encodeURIComponent(pjesma + " tekst pjesme");
-
-            window.open(url, "_blank");
-        }
-    </script>
-
+<h1>🎵 Pjesmarica - Cmane</h1>
+<p>Pronađi tekst svoje omiljene pjesme</p>
+<input id="pjesma" placeholder="Naziv pjesme">
+<input id="izvodac" placeholder="Izvođač">
+<button onclick="trazi()">🔍 Traži pjesmu</button>
+<p id="poruka"></p>
+<script>
+function trazi(){
+const pjesma=document.getElementById('pjesma').value.trim();
+const izvodac=document.getElementById('izvodac').value.trim();
+if(!pjesma){
+document.getElementById('poruka').textContent='Upiši naziv pjesme.';
+return;
+}
+const upit=[izvodac,pjesma,'tekst pjesme'].filter(Boolean).join(' ');
+window.location.href='https://www.google.com/search?q='+encodeURIComponent(upit);
+}
+</script>
 </body>
 </html>
-<!-- Pjesmarica Cmane -->
